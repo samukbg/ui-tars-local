@@ -381,6 +381,12 @@ export function VLMSettings({
                     </Button>
                   </div>
                 </FormControl>
+                {(newProvider === VLMProviderV2.lm_studio || 
+                  newProvider === VLMProviderV2.openai_compatible) && (
+                  <p className="text-sm text-muted-foreground mt-1">
+                    💡 API key is optional for most local model providers
+                  </p>
+                )}
               </FormItem>
             )}
           />
@@ -413,37 +419,40 @@ export function VLMSettings({
             onResponseApiSupportChange={setResponseApiSupported}
           />
 
-          {/* VLM Model Responses API */}
-          <FormField
-            control={form.control}
-            name="useResponsesApi"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Use Responses API</FormLabel>
-                <FormControl>
-                  <div className="flex items-center gap-3">
-                    <Switch
-                      checked={field.value}
-                      disabled={switchDisabled}
-                      onCheckedChange={handleResponseApiChange}
-                      className={cn(switchDisabled && '!cursor-not-allowed')}
-                    />
-                    {responseApiSupported === false && (
-                      <p className="text-sm text-red-500">
-                        Response API is not supported by this model
-                      </p>
-                    )}
-                    {isCheckingResponseApi && (
-                      <p className="text-sm text-muted-foreground flex items-center">
-                        <Loader2 className="mr-2 h-3 w-3 animate-spin" />
-                        Checking Response API support...
-                      </p>
-                    )}
-                  </div>
-                </FormControl>
-              </FormItem>
-            )}
-          />
+          {/* VLM Model Responses API - Hide for LM Studio and OpenAI compatible */}
+          {newProvider !== VLMProviderV2.lm_studio && 
+           newProvider !== VLMProviderV2.openai_compatible && (
+            <FormField
+              control={form.control}
+              name="useResponsesApi"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Use Responses API</FormLabel>
+                  <FormControl>
+                    <div className="flex items-center gap-3">
+                      <Switch
+                        checked={field.value}
+                        disabled={switchDisabled}
+                        onCheckedChange={handleResponseApiChange}
+                        className={cn(switchDisabled && '!cursor-not-allowed')}
+                      />
+                      {responseApiSupported === false && (
+                        <p className="text-sm text-red-500">
+                          Response API is not supported by this model
+                        </p>
+                      )}
+                      {isCheckingResponseApi && (
+                        <p className="text-sm text-muted-foreground flex items-center">
+                          <Loader2 className="mr-2 h-3 w-3 animate-spin" />
+                          Checking Response API support...
+                        </p>
+                      )}
+                    </div>
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+          )}
         </form>
       </Form>
 

@@ -56,6 +56,8 @@ export class UITarsModel extends Model {
   }
 
   get useResponsesApi(): boolean {
+    // Disable Responses API for LM Studio and OpenAI compatible providers
+    // as they only support standard Chat Completions API
     return this.modelConfig.useResponsesApi ?? false;
   }
   private headImageContext: {

@@ -40,10 +40,25 @@ const formSchema = z.object({
     message: 'Please select a VLM Provider to enhance resolution',
   }),
   vlmBaseUrl: z.string().url(),
-  vlmApiKey: z.string().min(1),
+  vlmApiKey: z.string(), // Allow empty for LM Studio
   vlmModelName: z.string().min(1),
   useResponsesApi: z.boolean().default(false),
-});
+}).refine(
+  (data) => {
+    // Require API key for non-LM Studio providers
+    if (
+      data.vlmProvider !== VLMProviderV2.lm_studio &&
+      data.vlmProvider !== VLMProviderV2.openai_compatible
+    ) {
+      return data.vlmApiKey.length > 0;
+    }
+    return true;
+  },
+  {
+    message: 'API Key is required for this provider',
+    path: ['vlmApiKey'],
+  },
+);
 
 export interface VLMSettingsRef {
   submit: () => Promise<z.infer<typeof formSchema>>;

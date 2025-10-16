@@ -32,6 +32,10 @@ export const getModelVersion = (
       return UITarsModelVersion.DOUBAO_1_5_15B;
     case VLMProviderV2.doubao_1_5_vl:
       return UITarsModelVersion.DOUBAO_1_5_20B;
+    case VLMProviderV2.lm_studio:
+      return UITarsModelVersion.LM_STUDIO;
+    case VLMProviderV2.openai_compatible:
+      return UITarsModelVersion.OPENAI_COMPATIBLE;
     default:
       return UITarsModelVersion.V1_0;
   }
@@ -48,6 +52,10 @@ export const getSpByModelVersion = (
     case UITarsModelVersion.DOUBAO_1_5_15B:
       return getSystemPromptDoubao_15_15B(language);
     case UITarsModelVersion.V1_5:
+      return getSystemPromptV1_5(language, 'normal');
+    case UITarsModelVersion.LM_STUDIO:
+    case UITarsModelVersion.OPENAI_COMPATIBLE:
+      // Use V1.5 prompts for LM Studio and OpenAI compatible models as they work well with vision models
       return getSystemPromptV1_5(language, 'normal');
     default:
       return getSystemPrompt(language);

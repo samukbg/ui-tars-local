@@ -17,7 +17,7 @@ export const PresetSchema = z.object({
   // Local VLM Settings
   vlmProvider: z.nativeEnum(VLMProviderV2).optional(),
   vlmBaseUrl: z.string().url(),
-  vlmApiKey: z.string().min(1),
+  vlmApiKey: z.string(), // Allow empty string for LM Studio and OpenAI compatible
   vlmModelName: z.string().min(1),
   useResponsesApi: z.boolean().optional(),
 
